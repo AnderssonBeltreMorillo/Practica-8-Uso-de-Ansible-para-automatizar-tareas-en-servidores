@@ -1,0 +1,33 @@
+---
+- name: Automatizacion de servidores Ubuntu
+  hosts: servidores
+  become: yes # Para ejecutar las tareas como root (sudo)
+  tasks:
+    - name: Actualizar los paquetes de APT del sistema operativo
+      apt:
+        update_cache: yes
+        upgrade: dist
+
+    - name: Crear el usuario itla en cada servidor
+      user:
+        name: itla
+        state: present
+        create_home: yes
+
+    - name: Crear una carpeta llamada "app" en la raiz
+      file:
+        path: /app
+        state: directory
+        mode: '0755'
+
+    - name: Crear un archivo hola.txt en la carpeta app
+      copy:
+        dest: /app/hola.txt
+        content: "Hola mundo. Tarea completada."
+
+    - name: Instalar la aplicacion "cowsay" y "htop"
+      apt:
+        name:
+          - cowsay
+          - htop
+        state: present
